@@ -49,6 +49,8 @@ tensorboard --logdir results
 16 Get the results by running the localhost on specific port ( shown in tensorboard)
 ``` 
 ### Program:
+```
+
         float moveZ = Mathf.Clamp(actions.ContinuousActions[1], -1f, 1f);
 
         Vector3 controlSignal = new Vector3(moveX, 0, moveZ);
@@ -113,7 +115,6 @@ behaviors:
 
 <img width="1287" height="1013" alt="image" src="https://github.com/user-attachments/assets/f444cce2-7871-4ba7-a5b9-bfb10f9c194c" />
 <img width="1260" height="1068" alt="image" src="https://github.com/user-attachments/assets/894ebed5-9325-40e5-91e1-f861eb513de6" />
-
 
 
 ### Result:
