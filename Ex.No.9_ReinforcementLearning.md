@@ -1,6 +1,6 @@
 # Ex.No: 9  Implementation of RollarBall Design using Reinforcement Learning 
-### DATE:                                                                            
-### REGISTER NUMBER : 
+### DATE:  04/12/26                                                                          
+### REGISTER NUMBER : 212224240177
 ### AIM: 
 To write a program to design RollerBall and train the Rollerbal by Reinforcement learning  in Unity 
 ### Installation Required 
@@ -47,57 +47,8 @@ mlagents-learn --help
 15.Run tensor board in command prompt
 tensorboard --logdir results
 16 Get the results by running the localhost on specific port ( shown in tensorboard)
-```  
+``` 
 ### Program:
-```
-1. File : RollerAgent.cs 
-
-using UnityEngine;
-using Unity.MLAgents;
-using Unity.MLAgents.Sensors;
-using Unity.MLAgents.Actuators;
-
-public class RollerAgent : Agent
-{
-    public Rigidbody rBody;
-    public Transform targetTransform;
-    public float forceMultiplier = 10f;
-
-    public override void Initialize()
-    {
-        if (rBody == null) rBody = GetComponent<Rigidbody>();
-    }
-
-    public override void OnEpisodeBegin()
-    {
-        // Reset agent velocity and position
-        rBody.velocity = Vector3.zero;
-        rBody.angularVelocity = Vector3.zero;
-        transform.localPosition = new Vector3(0, 0.5f, 0);
-
-        // Move target to a random location on the plane
-        float range = 3.0f;
-        targetTransform.localPosition = new Vector3(Random.Range(-range, range), 0.5f, Random.Range(-range, range));
-    }
-
-    public override void CollectObservations(VectorSensor sensor)
-    {
-        // Target position (3 floats)
-        sensor.AddObservation(targetTransform.localPosition);
-
-        // Agent position (3 floats)
-        sensor.AddObservation(transform.localPosition);
-
-        // Agent velocity (2 floats: x,z)
-        sensor.AddObservation(rBody.velocity.x);
-        sensor.AddObservation(rBody.velocity.z);
-        // -> total = 3 + 3 + 2 = 8
-    }
-
-    public override void OnActionReceived(ActionBuffers actions)
-    {
-        // Continuous actions: [0] = moveX, [1] = moveZ
-        float moveX = Mathf.Clamp(actions.ContinuousActions[0], -1f, 1f);
         float moveZ = Mathf.Clamp(actions.ContinuousActions[1], -1f, 1f);
 
         Vector3 controlSignal = new Vector3(moveX, 0, moveZ);
@@ -157,15 +108,16 @@ behaviors:
     max_steps: 500000
     time_horizon: 64
     summary_freq: 10000
+```
 ### Output:
 
-
-
-
-
-
+<img width="1287" height="1013" alt="image" src="https://github.com/user-attachments/assets/f444cce2-7871-4ba7-a5b9-bfb10f9c194c" />
+<img width="1260" height="1068" alt="image" src="https://github.com/user-attachments/assets/894ebed5-9325-40e5-91e1-f861eb513de6" />
 
 
 
 ### Result:
 Thus the AI character was trained using reinforcement learning.
+
+
+
